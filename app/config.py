@@ -12,6 +12,13 @@ class Settings(BaseSettings):
     bedrock_embed_model:str='amazon.titan-embed-text-v2:0'
     bedrock_chat_model:str='amazon.nova-lite-v1:0'
     embed_dim:int=1024
+    # 'bedrock' (Titan V2) or 'openai'. Vectors from different providers are not
+    # comparable: after switching, re-ingest documents (or use a new index name).
+    embed_provider:str='bedrock'
+    openai_api_key:str=''
+    openai_embed_model:str='text-embedding-3-small'
+    chat_provider:str='bedrock'  # 'bedrock' (Nova Lite) or 'openai'
+    openai_chat_model:str='gpt-4.1-mini'
     max_upload_bytes:int=10485760
     pinecone_api_key:str=''
     pinecone_index_name:str='atlas-enterprise-ai-index'
